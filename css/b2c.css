@@ -193,3 +193,7 @@ body.b2c .ev-voice { background:transparent; border-left:2px solid var(--accent-
 body.b2c .b2c-entry-grid a { border-radius:2px; }
 body.b2c .ev-next { border-radius:2px; }
 body.b2c .steps li { border-radius:2px; }
+
+/* フッターの小さな文字を読める濃さに（2026-12-13） */
+body.b2c .footer-brand .addr { color: rgba(255,255,255,0.8); }
+body.b2c .copyright { color: rgba(255,255,255,0.78); }
