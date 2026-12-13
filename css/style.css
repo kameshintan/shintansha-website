@@ -1039,3 +1039,53 @@ body.b2c .case-card { border-left:0; }
 .page-toc a, .ke-chips span, .way-guide span, .mini-steps span { border-radius:2px; }
 .pg .pain-item { padding:6px 0 6px 18px; font-size:.92rem; }
 .pg { gap:4px; }
+
+/* 2026-12-12 トップ：事例3つ・代表メッセージ・よくある質問 */
+.ed .ed-cs { padding:30px 0 26px; border-top:1px solid var(--rule); }
+.ed .ed-cs:first-of-type { margin-top:26px; }
+.ed .ed-cs:last-of-type { border-bottom:1px solid var(--rule); margin-bottom:26px; }
+.ed .ed-cs-meta { color:var(--mute); font-size:.86rem; line-height:1.6; margin:0 0 6px; }
+.ed .ed-cs h3 { font-size:clamp(1.2rem,2.6vw,1.42rem); line-height:1.6; margin:0 0 10px; }
+.ed .ed-fact { margin:18px 0 0; padding:2px 0 2px 18px; border-left:2px solid var(--shu); }
+.ed .ed-fact dt { color:var(--mute); font-size:.84rem; line-height:1.6; margin:12px 0 2px; }
+.ed .ed-fact dt:first-child { margin-top:0; }
+.ed .ed-fact dd { margin:0; font-size:.92rem; line-height:1.85; max-width:38em; }
+.ed .ed-fact dd strong { display:block; font-family:"Hiragino Mincho ProN","Noto Serif JP",serif; font-weight:600; font-size:1.3rem; line-height:1.6; color:var(--ruri-deep); }
+.ed .ed-sig { font-size:.92rem; line-height:1.7; color:var(--ruri-deep); font-weight:700; margin-top:20px; }
+.ed .ed-sig span { display:block; font-weight:400; color:var(--mute); font-size:.88rem; }
+.ed .ed-faq { margin:24px 0 22px; border-top:1px solid var(--rule); }
+.ed .ed-faq dt { font-family:"Hiragino Mincho ProN","Noto Serif JP",serif; font-weight:600; font-size:1.06rem; line-height:1.7; color:var(--ruri-deep); padding-top:18px; }
+.ed .ed-faq dd { margin:4px 0 0; padding-bottom:18px; border-bottom:1px solid var(--rule); font-size:.95rem; line-height:1.9; max-width:40em; }
+
+/* 2026-12-12 問い合わせ：送信前の確認 */
+.confirm { margin:auto; width:min(560px,calc(100vw - 32px)); max-height:calc(100vh - 48px); overflow:auto; border:1px solid var(--line); border-radius:4px; padding:28px 28px 24px; color:var(--ink); }
+.confirm::backdrop { background:rgba(20,32,56,.45); }
+.confirm h2 { font-size:1.15rem; margin:0 0 16px; padding:0; border:0; }
+.confirm h2::before, .confirm h2::after { content:none; }
+.confirm dl { margin:0; border-top:1px solid var(--line); }
+.confirm dt { font-size:.8rem; color:var(--ink-soft); padding-top:12px; }
+.confirm dd { margin:2px 0 0; padding-bottom:12px; border-bottom:1px solid var(--line); font-size:.95rem; line-height:1.75; white-space:pre-wrap; overflow-wrap:anywhere; }
+.confirm-actions { display:flex; justify-content:flex-end; gap:12px; margin-top:20px; }
+.confirm-actions button { cursor:pointer; font:inherit; font-weight:700; padding:12px 20px; border-radius:2px; }
+.confirm-actions .btn-ghost-navy { background:#fff; color:var(--blue); border:1px solid var(--blue); }
+.confirm-actions .btn-navy { border:1px solid var(--blue); }
+.confirm-actions button:disabled { opacity:.6; cursor:default; }
+
+/* 2026-12-12 イラスト（線画＋淡い青・朱） */
+.ill-wide { margin:4px 0 40px; }
+.ill-wide img { display:block; width:100%; max-width:720px; height:auto; margin:0 auto; }
+
+/* 事例のイラスト（2026-12-12）: PCは本文の右、スマホは事例の頭に小さく */
+.ed .ed-cs.has-ill { display:grid; grid-template-columns:minmax(0,1fr) 220px; grid-template-rows:auto auto 1fr; column-gap:32px; }
+.ed .ed-cs.has-ill > * { grid-column:1; }
+.ed .ed-cs.has-ill > .ed-cs-ill { grid-column:2; grid-row:1 / span 3; margin:6px 0 0; align-self:start; }
+.ed .ed-cs.has-ill > .ed-fact { grid-column:1 / -1; }
+.ed .ed-cs-ill img { display:block; width:100%; height:auto; }
+@media (max-width:640px) {
+  .ed .ed-cs.has-ill { display:block; }
+  .ed .ed-cs.has-ill > .ed-cs-ill { max-width:220px; margin:0 0 14px; }
+}
+
+/* 横長の町並み（会社概要） */
+.ill-band { margin:40px 0 8px; }
+.ill-band img { display:block; width:100%; max-width:760px; height:auto; margin:0 auto; }

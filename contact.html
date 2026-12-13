@@ -22,7 +22,7 @@
 <link rel="icon" href="assets/favicon.ico">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<link rel="stylesheet" href="css/style.css?v=26">
+<link rel="stylesheet" href="css/style.css?v=27">
 <link rel="canonical" href="https://www.shintansha.jp/contact.html">
 </head>
 <body>
@@ -70,22 +70,22 @@
 <h2>お問い合わせフォーム</h2>
 <form class="contact-form" id="gform" action="https://docs.google.com/forms/d/e/1FAIpQLSf11f1UMZhnipwa_FrKhufwnEK2fGGHQgv77tGIy8MFBDWP3A/formResponse" method="POST" target="gform_iframe">
   <div class="field">
-    <label id="company-label">会社名・団体名</label>
-    <input type="text" name="entry.1498479307" placeholder="株式会社○○">
+    <label id="company-label" for="f-org">会社名・団体名（任意）</label>
+    <input type="text" id="f-org" name="entry.1498479307" placeholder="株式会社○○">
   </div>
   <div class="field">
-    <label>お名前<span class="req">必須</span></label>
-    <input type="text" name="entry.1416023192" required>
+    <label for="f-name">お名前<span class="req">必須</span></label>
+    <input type="text" id="f-name" name="entry.1416023192" required autocomplete="name">
   </div>
   <div class="field">
-    <label>メールアドレス<span class="req">必須</span></label>
-    <input type="email" name="entry.198223133" required placeholder="you@example.com">
+    <label for="f-mail">メールアドレス<span class="req">必須</span></label>
+    <input type="email" id="f-mail" name="entry.198223133" required placeholder="you@example.com" autocomplete="email">
   </div>
   <input type="hidden" name="fvv" value="1">
   <input type="hidden" name="pageHistory" value="0">
   <div class="field">
-    <label>ご相談の種別</label>
-    <select name="entry.1858279372" required>
+    <label for="f-topic">ご相談の種別<span class="req">必須</span></label>
+    <select id="f-topic" name="entry.1858279372" required>
       <option value="" disabled selected>選択してください</option>
       <option>離職予防・風土改革について（辞めない職場をつくる）</option>
       <option>研修・講演について（管理職・階層別・OJTなど）</option>
@@ -97,30 +97,83 @@
     </select>
   </div>
   <div class="field">
-    <label>ご相談内容<span class="req">必須</span></label>
-    <textarea name="entry.1893857422" rows="7" required placeholder="現在の状況やお困りごとを、整理されていない状態のままで構いませんのでお書きください。"></textarea>
+    <label for="f-msg">ご相談内容<span class="req">必須</span></label>
+    <textarea id="f-msg" name="entry.1893857422" rows="7" required placeholder="どんな場面で、誰が、何に困っているか。整理されていないままで構いません。"></textarea>
   </div>
-  <button type="submit" class="btn btn-navy">送信する</button>
+  <div class="field">
+    <label for="f-source">新譚舎を何でお知りになりましたか（任意）</label>
+    <select id="f-source" name="entry.786050753">
+      <option value="" selected>選択してください</option>
+      <option>AIに聞いた（ChatGPT・Gemini・Claude など）</option>
+      <option>検索（Google など）</option>
+      <option>研修・講演を受けた／聞いた</option>
+      <option>紹介</option>
+      <option>note・SNS</option>
+      <option>その他</option>
+    </select>
+  </div>
+  <button type="submit" class="btn btn-navy">入力内容を確認する</button>
   <p class="form-note">送信いただいた内容は代表に直接届き、2営業日以内にご返信します。<span class="corp-only">研修のご依頼はエージェント経由でも承っていますが、こちらは直接ご依頼・ご相談の窓口です。</span>ご入力いただいた情報は、お問い合わせへの対応のみに利用します（<a href="privacy.html">プライバシーポリシー</a>）。ご相談いただいた後に、無理な営業を行うことはありません。</p>
 </form>
 <iframe name="gform_iframe" style="display:none" aria-hidden="true"></iframe>
+<dialog id="confirm" class="confirm" aria-labelledby="confirm-title">
+  <h2 id="confirm-title">この内容で送信します</h2>
+  <dl id="confirm-list"></dl>
+  <div class="confirm-actions">
+    <button type="button" id="confirm-edit" class="btn btn-ghost-navy">修正する</button>
+    <button type="button" id="confirm-send" class="btn btn-navy">送信する</button>
+  </div>
+</dialog>
 <script>
 (function () {
   var form = document.getElementById("gform");
+  var topic = document.getElementById("f-topic");
+  var org = document.getElementById("f-org");
+  var msg = document.getElementById("f-msg");
   var sent = false;
-  // 講師向けページ（/b2c/）から来たときは、講師向けの表示に切り替える
-  var trainer = new URLSearchParams(location.search).get("type") === "trainer";
-  if (trainer) {
-    form.querySelector('[name="entry.1858279372"]').value = "講師向け支援について";
-    document.getElementById("company-label").textContent = "活動名・屋号（任意）";
-    form.querySelector('[name="entry.1498479307"]').placeholder = "なければ空欄で構いません";
-    document.querySelectorAll(".corp-only").forEach(function (el) { el.hidden = true; });
-    document.querySelectorAll(".trainer-only").forEach(function (el) { el.hidden = false; });
+  // サービスの各ページ・講師向けページから来たときは、相談の種別を選んだ状態にする
+  var type = new URLSearchParams(location.search).get("type");
+  var order = ["teichaku", "kenshu", "leader", "jinji", "ai", "trainer", "other"];
+  if (order.indexOf(type) >= 0) topic.selectedIndex = order.indexOf(type) + 1;
+  var trainer = false;
+  function applyMode() {
+    trainer = topic.value === "講師向け支援について";
+    document.getElementById("company-label").textContent = trainer ? "活動名・屋号（任意）" : "会社名・団体名（任意）";
+    org.placeholder = trainer ? "なければ空欄で構いません" : "株式会社○○";
+    msg.placeholder = trainer ? "ご相談の内容をお聞かせください。" : "どんな場面で、誰が、何に困っているか。整理されていないままで構いません。";
+    document.querySelectorAll(".corp-only").forEach(function (el) { el.hidden = trainer; });
+    document.querySelectorAll(".trainer-only").forEach(function (el) { el.hidden = !trainer; });
   }
-  form.addEventListener("submit", function () {
-    var company = form.querySelector('[name="entry.1498479307"]');
-    if (!company.value) company.value = "（未記入）";
+  applyMode();
+  topic.addEventListener("change", applyMode);
+
+  var dialog = document.getElementById("confirm");
+  var list = document.getElementById("confirm-list");
+  function send() {
+    if (!org.value.trim()) org.value = "（未記入）";
     sent = true;
+    form.submit();
+  }
+  form.addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    if (!dialog.showModal) { send(); return; }
+    list.textContent = "";
+    [[document.getElementById("company-label").textContent.replace("（任意）", ""), org.value.trim() || "（未記入）"],
+     ["お名前", document.getElementById("f-name").value.trim()],
+     ["メールアドレス", document.getElementById("f-mail").value.trim()],
+     ["ご相談の種別", topic.options[topic.selectedIndex].text],
+     ["ご相談内容", msg.value.trim()],
+     ["何でお知りになりましたか", document.getElementById("f-source").value || "（未選択）"]].forEach(function (row) {
+      var dt = document.createElement("dt"), dd = document.createElement("dd");
+      dt.textContent = row[0]; dd.textContent = row[1];
+      list.appendChild(dt); list.appendChild(dd);
+    });
+    dialog.showModal();
+  });
+  document.getElementById("confirm-edit").addEventListener("click", function () { dialog.close(); });
+  document.getElementById("confirm-send").addEventListener("click", function () {
+    this.disabled = true; this.textContent = "送信中…";
+    send();
   });
   document.querySelector('iframe[name="gform_iframe"]').addEventListener("load", function () {
     if (sent) window.location.href = trainer ? "thanks.html?type=trainer" : "thanks.html";
