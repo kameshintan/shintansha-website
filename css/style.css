@@ -464,7 +464,7 @@ a { color: var(--blue); text-decoration: none; }
 @media (max-width:640px){ .trap-grid { grid-template-columns:1fr; } }
 /* 研修講師の技術4つ */
 .craft-grid .trust-card { position:relative; padding-top:26px; }
-.craft-no { position:absolute; top:12px; right:16px; font-family:var(--head); font-weight:700; color:var(--blue-pale); font-size:1.6rem; line-height:1; }
+.craft-no { position:absolute; top:12px; right:16px; font-family:var(--head); font-weight:700; color:var(--blue-light); font-size:1.6rem; line-height:1; }
 /* 進め方：階段 */
 .stairs { display:flex; align-items:flex-end; gap:8px; margin:44px 0 0; position:relative; }
 .stair { flex:1; background:#fff; border:1px solid var(--line); border-top:4px solid var(--blue); border-radius:6px 6px 0 0; padding:14px 14px 12px; }
